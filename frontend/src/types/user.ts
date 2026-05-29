@@ -16,3 +16,22 @@ export interface CreateUserPayload {
   password: string;
   is_active?: boolean;
 }
+
+export interface AuthUser {
+  nombre: string;
+  email: string;
+  role: UserRole;
+}
+
+export interface LoginCredentials {
+  email: string;
+  password: string;
+}
+
+export interface LoginResponse {
+  access: string;
+  refresh: string;
+  rol: UserRole;
+  email: string;
+  nombre: string;
+}

@@ -113,3 +113,26 @@ Dado que he generado o consultado una ficha técnica o de mantenimiento
 Cuando selecciono la opción "Exportar a PDF"
 
 Entonces el sistema descargará automáticamente el documento maquetado con la información correspondiente y el formato institucional.
+
+### 📝 Historia de Usuario: Inicio de Sesión por Rol
+
+**ID:** HU-10
+**Título:** Autenticación y Redirección Basada en Roles (RBAC)
+**Como** usuario del sistema (Administrador, Técnico, Practicante o Gerencia)
+**Quiero** iniciar sesión con mis credenciales institucionales y ser redirigido a la interfaz correspondiente a mi perfil
+**Para** acceder de forma segura a las herramientas de gestión estratégica que me corresponden y proteger la confidencialidad de la información de los activos TI
+**Prioridad:** Alta
+
+**Criterios Gherkin:**
+
+* **Dado** que me encuentro en la pantalla de inicio de sesión del sistema
+* **Cuando** ingreso un correo electrónico y contraseña válidos asociados a mi cuenta
+* **Entonces** el sistema validará mis credenciales mediante un token de seguridad (JWT) y me redirigirá al panel de control (Dashboard) específico de mi rol.
+
+* **Dado** que inicio sesión exitosamente con el rol de "Practicante"
+* **Cuando** intento acceder manualmente mediante la URL a un módulo restringido para el "Administrador" (ej. creación de cuentas de usuario o reportes gerenciales)
+* **Entonces** el sistema bloqueará la navegación, no renderizará los datos y mostrará una vista de "Acceso Denegado" (Error 403).
+
+* **Dado** que me encuentro en la pantalla de inicio de sesión
+* **Cuando** ingreso credenciales incorrectas, una cuenta inexistente o un usuario desactivado
+* **Entonces** el sistema bloqueará el acceso y mostrará un mensaje de error genérico (ej. "Credenciales inválidas") para evitar exponer información sobre las cuentas registradas en la institución.
